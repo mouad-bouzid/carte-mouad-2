@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <title>Mouad Bouzid — UI/UX Designer</title>
+  <meta name="description" content="Mouad Bouzid — UI/UX Designer & Web Designer basé à Marrakech, Maroc. Disponible en freelance.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card-wrap { width: 100%; max-width: 380px; margin: 0 auto; }
+    .hero {
+      background: #1a1a2e;
+      padding: 2.2rem 1.5rem 1.8rem;
+      text-align: center;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 160px; height: 160px;
+      background: rgba(235,87,75,0.15);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 120px; height: 120px;
+      background: rgba(235,87,75,0.08);
+      border-radius: 50%;
+    }
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 3px solid #EB574B;
+      margin: 0 auto 1rem;
+      overflow: hidden;
+      position: relative; z-index: 1;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .hero-name { font-size: 22px; font-weight: 600; color: #fff; margin-bottom: 8px; position: relative; z-index: 1; }
+    .badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); }
+    .badge.avail { background: rgba(235,87,75,0.25); border-color: rgba(235,87,75,0.5); color: #ffb3ae; }
+    .body { background: #fff; border: 1px solid #e5e5e5; border-top: none; border-radius: 0 0 16px 16px; padding: 1.5rem; }
+    .accent-line { width: 40px; height: 3px; background: #EB574B; border-radius: 2px; margin: 0 auto 1.25rem; }
+    .contact-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+    .cbtn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 6px; border-radius: 8px; border: 1px solid #e5e5e5; font-size: 11px; font-weight: 600; color: #333; text-decoration: none; background: #f7f7f7; }
+    .cbtn.wa { background: #E1F5EE; color: #0F6E56; border-color: #9FE1CB; }
+    .cbtn.port { background: #fdf0ef; color: #EB574B; border-color: #f5b0aa; }
+    .cbtn i { font-size: 15px; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #999; margin-bottom: 10px; }
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+    .svc { padding: 12px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
+    .svc-icon { font-size: 20px; color: #EB574B; margin-bottom: 6px; }
+    .svc-name { font-size: 12px; font-weight: 600; color: #1a1a2e; }
+    .svc-desc { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
+    .divider { border: none; border-top: 1px solid #f0f0f0; margin: 1.25rem 0; }
+    .social-row { display: flex; gap: 8px; justify-content: center; }
+    .social-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #e5e5e5; background: #f7f7f7; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #555; font-size: 18px; transition: all 0.2s; }
+    .social-btn:hover { background: #fdf0ef; color: #EB574B; border-color: #f5b0aa; }
+    .footer-info { text-align: center; margin-top: 1rem; }
+    .footer-info p { font-size: 11px; color: #999; line-height: 1.8; }
+    .footer-info a { color: #EB574B; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card-wrap">
+    <div class="hero">
+      <div class="avatar">
+        <img src="https://i.ibb.co/qKmGyZx/my-mages.png" alt="Mouad Bouzid">
+      </div>
+      <div class="hero-name">Mouad Bouzid</div>
+      <div class="badges">
+        <span class="badge">UI/UX Designer</span>
+        <span class="badge">Web Designer</span>
+        <span class="badge">Illustrator</span>
+        <span class="badge avail">✓ Disponible</span>
+      </div>
+    </div>
+    <div class="body">
+      <div class="accent-line"></div>
+      <div class="contact-row">
+        <a class="cbtn wa" href="https://wa.me/212690281708"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+        <a class="cbtn" href="tel:+212690281708"><i class="ti ti-phone"></i> Appeler</a>
+        <a class="cbtn port" href="https://mouadbouzid.com" target="_blank"><i class="ti ti-world"></i> Portfolio</a>
+      </div>
+      <div class="sec-label">Services</div>
+      <div class="services-grid">
+        <div class="svc">
+          <div class="svc-icon"><i class="ti ti-layout-dashboard"></i></div>
+          <div class="svc-name">UI/UX Design</div>
+          <div class="svc-desc">Apps & interfaces intuitives</div>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><i class="ti ti-device-desktop"></i></div>
+          <div class="svc-name">Web Design</div>
+          <div class="svc-desc">Sites mobile-first & modernes</div>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><i class="ti ti-vector"></i></div>
+          <div class="svc-name">Logo & Branding</div>
+          <div class="svc-desc">Identité visuelle complète</div>
+        </div>
+        <div class="svc">
+          <div class="svc-icon"><i class="ti ti-box"></i></div>
+          <div class="svc-name">3D & Illustration</div>
+          <div class="svc-desc">Modélisation & illustration</div>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="sec-label">Réseaux & contact</div>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.behance.net/mouaddbozid" target="_blank"><i class="ti ti-brand-behance"></i></a>
+        <a class="social-btn" href="https://www.linkedin.com/in/mouadbouzid/" target="_blank"><i class="ti ti-brand-linkedin"></i></a>
+        <a class="social-btn" href="https://www.instagram.com/moad_bouzid/" target="_blank"><i class="ti ti-brand-instagram"></i></a>
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=100044967182566" target="_blank"><i class="ti ti-brand-facebook"></i></a>
+        <a class="social-btn" href="mailto:mouadaitbouzid10@gmail.com"><i class="ti ti-mail"></i></a>
+      </div>
+      <hr class="divider">
+      <div class="footer-info">
+        <p>📍 Marrakech, Maroc</p>
+        <p><a href="mailto:mouadaitbouzid10@gmail.com">mouadaitbouzid10@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
