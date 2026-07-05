@@ -1,141 +1,820 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <title>Mouad Bouzid — UI/UX Designer</title>
-  <meta name="description" content="Mouad Bouzid — UI/UX Designer & Web Designer basé à Marrakech, Maroc. Disponible en freelance.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f0f0f0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .card-wrap { width: 100%; max-width: 380px; margin: 0 auto; }
-    .hero {
-      background: #1a1a2e;
-      padding: 2.2rem 1.5rem 1.8rem;
-      text-align: center;
-      border-radius: 16px 16px 0 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50px; right: -50px;
-      width: 160px; height: 160px;
-      background: rgba(235,87,75,0.15);
-      border-radius: 50%;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -40px; left: -40px;
-      width: 120px; height: 120px;
-      background: rgba(235,87,75,0.08);
-      border-radius: 50%;
-    }
-    .avatar {
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      border: 3px solid #EB574B;
-      margin: 0 auto 1rem;
-      overflow: hidden;
-      position: relative; z-index: 1;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .hero-name { font-size: 22px; font-weight: 600; color: #fff; margin-bottom: 8px; position: relative; z-index: 1; }
-    .badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
-    .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); }
-    .badge.avail { background: rgba(235,87,75,0.25); border-color: rgba(235,87,75,0.5); color: #ffb3ae; }
-    .body { background: #fff; border: 1px solid #e5e5e5; border-top: none; border-radius: 0 0 16px 16px; padding: 1.5rem; }
-    .accent-line { width: 40px; height: 3px; background: #EB574B; border-radius: 2px; margin: 0 auto 1.25rem; }
-    .contact-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
-    .cbtn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 10px 6px; border-radius: 8px; border: 1px solid #e5e5e5; font-size: 11px; font-weight: 600; color: #333; text-decoration: none; background: #f7f7f7; }
-    .cbtn.wa { background: #E1F5EE; color: #0F6E56; border-color: #9FE1CB; }
-    .cbtn.port { background: #fdf0ef; color: #EB574B; border-color: #f5b0aa; }
-    .cbtn i { font-size: 15px; }
-    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #999; margin-bottom: 10px; }
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 1.5rem; }
-    .svc { padding: 12px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; }
-    .svc-icon { font-size: 20px; color: #EB574B; margin-bottom: 6px; }
-    .svc-name { font-size: 12px; font-weight: 600; color: #1a1a2e; }
-    .svc-desc { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
-    .divider { border: none; border-top: 1px solid #f0f0f0; margin: 1.25rem 0; }
-    .social-row { display: flex; gap: 8px; justify-content: center; }
-    .social-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid #e5e5e5; background: #f7f7f7; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #555; font-size: 18px; transition: all 0.2s; }
-    .social-btn:hover { background: #fdf0ef; color: #EB574B; border-color: #f5b0aa; }
-    .footer-info { text-align: center; margin-top: 1rem; }
-    .footer-info p { font-size: 11px; color: #999; line-height: 1.8; }
-    .footer-info a { color: #EB574B; text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouad Bouzid · UI/UX Designer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Inter',sans-serif;box-sizing:border-box;margin:0;padding:0}
+:root{--red:#EB574B;--blue:#054886}
+html{scroll-behavior:smooth}
+body{background:#0b0d1a;color:#e2e8f0;overflow-x:hidden;min-height:100vh}
+
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 12s ease-in-out infinite}
+.orb1{width:500px;height:500px;background:rgba(235,87,75,.12);top:-100px;left:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(5,72,134,.12);bottom:-100px;right:-100px;animation-delay:-4s}
+.orb3{width:300px;height:300px;background:rgba(235,87,75,.07);top:40%;left:60%;animation-delay:-8s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.05)}66%{transform:translate(-20px,30px) scale(.95)}}
+
+.site-wrap{position:relative;z-index:1}
+
+nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);width:70%;z-index:50;
+  display:flex;
+  background:rgba(11,13,26,.4);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(235,87,75,.35);
+  border-radius:50px;
+  
+  box-shadow:0 0 0 2px rgba(235,87,75,.2),0 0 40px rgba(235,87,75,.08),0 0 80px rgba(5,72,134,.06);
+  transition:background .3s
+}
+nav .inner{width:100%;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:38px;width:auto;object-fit:contain}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:600;color:#94a3b8;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--red);border-radius:2px;transition:width .3s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#e2e8f0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.theme-btn:hover{background:rgba(235,87,75,.2);border-color:var(--red)}
+
+main{max-width:1100px;margin:0 auto;padding:100px 24px 80px}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+section{padding:80px 0;scroll-margin-top:80px}
+
+.label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:6px;display:block}
+
+#hero{min-height:85vh;display:flex;align-items:center;padding-top:40px}
+.hero-grid{display:grid;grid-template-columns:3fr 2fr;gap:60px;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:rgba(235,87,75,.12);border:1px solid rgba(235,87,75,.2);color:var(--red);font-size:13px;font-weight:600;margin-bottom:24px;animation:badgePulse 3s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(235,87,75,.3)}50%{box-shadow:0 0 0 8px rgba(235,87,75,0)}}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red);animation:dot 1.5s ease-in-out infinite}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+h1 .accent{color:var(--red)}
+.hero-sub{font-size:clamp(16px,2vw,22px);font-weight:600;color:#94a3b8;margin-bottom:16px}
+.hero-desc{font-size:15px;color:#64748b;line-height:1.7;max-width:480px;margin-bottom:32px}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn-primary{padding:14px 28px;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:all .25s;box-shadow:0 8px 24px rgba(235,87,75,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(235,87,75,.5)}
+.btn-secondary{padding:14px 28px;border-radius:14px;background:rgba(255,255,255,.06);color:#e2e8f0;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .25s}
+.btn-secondary:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.hero-avatar{position:relative}
+.avatar-wrap{width:280px;height:280px;border-radius:28px;background:linear-gradient(135deg,rgba(235,87,75,.2),rgba(5,72,134,.2));border:1px solid rgba(255,255,255,.1);overflow:hidden;position:relative;animation:avatarFloat 6s ease-in-out infinite;box-shadow:0 0 60px rgba(235,87,75,.2),0 0 120px rgba(5,72,134,.1)}
+@keyframes avatarFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.avatar-wrap img{width:100%;height:100%;object-fit:cover}
+.avatar-ring{position:absolute;inset:-6px;border-radius:34px;border:2px solid rgba(235,87,75,.3);animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.02)}}
+.avatar-badge{position:absolute;bottom:-12px;right:-12px;background:rgba(11,13,26,.9);border:1px solid rgba(235,87,75,.3);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--red);backdrop-filter:blur(12px);animation:badgeBob 4s ease-in-out infinite}
+@keyframes badgeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a-card{padding:20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:all .3s}
+.a-card:hover{background:rgba(235,87,75,.06);border-color:rgba(235,87,75,.25);transform:translateY(-4px);box-shadow:0 20px 40px rgba(235,87,75,.12)}
+.a-card i{font-size:28px;color:var(--red);margin-bottom:10px;display:block}
+.a-card h4{font-weight:700;font-size:14px;margin-bottom:4px}
+.a-card p{font-size:12px;color:#64748b}
+h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;line-height:1.15;margin-bottom:16px}
+h2 .accent{color:var(--red)}
+.body-text{color:#64748b;line-height:1.8;margin-bottom:14px;font-size:15px}
+
+.sec-head{text-align:center;max-width:600px;margin:0 auto 56px}
+
+.skills-grid-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card{padding:28px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:all .35s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(235,87,75,.05),rgba(5,72,134,.05));opacity:0;transition:opacity .35s}
+.skill-card:hover::before{opacity:1}
+.skill-card:hover{border-color:rgba(235,87,75,.25);transform:translateY(-6px);box-shadow:0 24px 48px rgba(235,87,75,.12)}
+.skill-card h4{font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative}
+.skill-card h4 i{color:var(--red)}
+.skill-card ul{list-style:none;position:relative}
+.skill-card li{font-size:14px;color:#94a3b8;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.skill-card li:last-child{border-bottom:none}
+
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc-card{padding:24px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-align:center;transition:all .3s;cursor:default}
+.svc-card:hover{background:rgba(235,87,75,.07);border-color:rgba(235,87,75,.3);transform:translateY(-5px) scale(1.03);box-shadow:0 20px 40px rgba(235,87,75,.15)}
+.svc-card i{font-size:30px;color:var(--red);margin-bottom:12px;display:block;transition:transform .3s}
+.svc-card:hover i{transform:scale(1.2) rotate(-5deg)}
+.svc-card h4{font-size:13px;font-weight:700}
+
+.port-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.filter-btn{padding:8px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.filter-btn:hover{border-color:var(--red);color:#fff}
+.filter-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.port-card{padding:22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;transition:all .35s;position:relative;overflow:hidden;background-size:cover;background-position:center;min-height:220px}
+.port-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,26,.45) 0%,rgba(11,13,26,.85) 70%,rgba(11,13,26,.95) 100%);z-index:0}
+.port-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--red),#054886);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:2}
+.port-card:hover::after{transform:scaleX(1)}
+.port-card:hover{border-color:rgba(235,87,75,.3);transform:translateY(-6px);box-shadow:0 24px 48px rgba(235,87,75,.15)}
+.port-card > *{position:relative;z-index:1}
+.port-card{justify-content:flex-end}
+.port-emoji{font-size:36px;margin-bottom:10px}
+.port-card h4{font-weight:700;font-size:15px;margin-bottom:4px}
+.port-card .desc{font-size:12px;color:#cbd5e1;margin-bottom:6px}
+.port-card .tech{font-size:11px;color:rgba(235,87,75,.9)}
+.port-links{display:flex;gap:14px;margin-top:12px}
+.port-links a{font-size:12px;font-weight:600;text-decoration:none;color:var(--red)}
+.port-links a.sec{color:#94a3b8}
+
+.exp-edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.exp-edu-col{padding:28px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.exp-edu-title{font-size:18px;font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:10px;color:#e2e8f0}
+.exp-edu-title i{color:var(--red)}
+.exp-list{border-left:2px solid rgba(235,87,75,.3);padding-left:32px;display:flex;flex-direction:column;gap:24px}
+.exp-item{position:relative;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);transition:all .3s}
+.exp-item::before{content:'';position:absolute;left:-42px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 12px rgba(235,87,75,.6)}
+.exp-item:hover{background:rgba(235,87,75,.05);border-color:rgba(235,87,75,.2);transform:translateX(6px)}
+.exp-date{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--red);text-transform:uppercase;margin-bottom:6px}
+.exp-item h4{font-weight:700;font-size:16px;margin-bottom:4px}
+.exp-item p{font-size:13px;color:#64748b}
+
+.testi-wrap{position:relative;overflow:hidden;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.testi-slider{display:flex;transition:transform .5s ease}
+.testi-slide{min-width:100%;padding:48px 40px;text-align:center}
+.testi-slide .quote-icon{font-size:32px;color:rgba(235,87,75,.4);margin-bottom:16px}
+.testi-slide p{font-size:17px;max-width:600px;margin:0 auto;color:#cbd5e1;line-height:1.7}
+.testi-slide .author{margin-top:20px;font-weight:700;color:var(--red)}
+.testi-dots{display:flex;justify-content:center;gap:8px;padding:20px 0}
+.dot{width:10px;height:10px;border-radius:99px;background:#334155;cursor:pointer;transition:all .25s}
+.dot.active{background:var(--red);width:28px}
+
+.contact-grid{display:grid;grid-template-columns:2fr 3fr;gap:40px}
+.contact-info{display:flex;flex-direction:column;gap:14px}
+.c-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);transition:all .3s;text-decoration:none;color:#e2e8f0}
+.c-item:hover{background:rgba(235,87,75,.08);border-color:rgba(235,87,75,.25);transform:translateX(4px)}
+.c-item i{color:var(--red);width:20px}
+.socials{display:flex;gap:12px;margin-top:8px}
+.soc-btn{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:18px;color:#94a3b8;text-decoration:none;transition:all .25s}
+.soc-btn:hover{background:rgba(235,87,75,.15);border-color:var(--red);color:var(--red);transform:translateY(-3px)}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.f-input,.f-textarea{width:100%;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;font-size:14px;outline:none;transition:all .3s;font-family:'Inter',sans-serif;resize:vertical}
+.f-input::placeholder,.f-textarea::placeholder{color:#475569}
+.f-input:focus,.f-textarea:focus{border-color:var(--red);background:rgba(235,87,75,.06);box-shadow:0 0 0 3px rgba(235,87,75,.1)}
+
+footer{border-top:1px solid rgba(255,255,255,.06);padding:32px 24px;text-align:center;color:#475569;font-size:13px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#64748b;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--red)}
+
+#loader{position:fixed;inset:0;z-index:999;background:#0b0d1a;display:flex;align-items:center;justify-content:center;transition:opacity .7s}
+.loader-text{font-size:48px;font-weight:800;color:var(--red);animation:loaderPulse 1s ease-in-out infinite}
+@keyframes loaderPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.92)}}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:6px}
+
+.stagger > *{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.stagger.visible > *{opacity:1;transform:translateY(0)}
+.stagger.visible > *:nth-child(1){transition-delay:.05s}
+.stagger.visible > *:nth-child(2){transition-delay:.12s}
+.stagger.visible > *:nth-child(3){transition-delay:.19s}
+.stagger.visible > *:nth-child(4){transition-delay:.26s}
+.stagger.visible > *:nth-child(5){transition-delay:.33s}
+.stagger.visible > *:nth-child(6){transition-delay:.40s}
+.stagger.visible > *:nth-child(7){transition-delay:.47s}
+.stagger.visible > *:nth-child(8){transition-delay:.54s}
+
+/* ── HAMBURGER ── */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.hamburger span{display:block;width:24px;height:2px;background:#e2e8f0;border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile nav drawer */
+.mobile-nav{display:none;position:fixed;top:82px;left:0;width:100%;background:rgba(11,13,26,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(235,87,75,.15);z-index:49;padding:16px 24px 24px;transform:translateY(-10px);opacity:0;transition:all .3s}
+.mobile-nav.open{display:block;transform:translateY(0);opacity:1}
+.mobile-nav a{display:block;padding:14px 0;font-size:16px;font-weight:600;color:#94a3b8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.05);transition:color .2s}
+.mobile-nav a:last-child{border-bottom:none}
+.mobile-nav a:hover{color:var(--red)}
+
+/* ── TABLET 768–1024 ── */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .skills-grid-wrap{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:repeat(4,1fr)}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .avatar-wrap{width:220px;height:220px}
+}
+
+/* ── MOBILE 768 ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  main{padding:80px 20px 60px}
+  section{padding:60px 0}
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-grid .reveal-left{order:2}
+  .hero-grid .hero-avatar{order:1}
+  .hero-desc{max-width:100%}
+  .btn-row{justify-content:center}
+  .hero-avatar{display:flex;justify-content:center}
+  .avatar-wrap{width:200px;height:200px}
+  .avatar-badge{bottom:-8px;right:-8px;font-size:11px;padding:6px 10px}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .about-cards{grid-template-columns:1fr 1fr}
+  .skills-grid-wrap{grid-template-columns:1fr 1fr;grid-template-areas:"fs des" "tools tools";gap:14px}
+  .sk-fullstack{grid-area:fs}
+  .sk-design{grid-area:des}
+  .sk-tools{grid-area:tools}
+  .skill-card{padding:18px 14px;text-align:center}
+  .skill-card h4{font-size:14px;gap:8px;margin-bottom:10px;justify-content:center}
+  .skill-card li{font-size:12.5px;padding:4px 0}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .testi-slide{padding:32px 24px}
+  .testi-slide p{font-size:15px}
+  footer .inner{flex-direction:column;text-align:center;gap:16px}
+  .exp-edu-grid{grid-template-columns:1fr;gap:24px}
+  .exp-edu-title{justify-content:center}
+  .exp-list{padding-left:24px}
+  .exp-item::before{left:-34px}
+
+  /* center content on mobile */
+  .about-grid .reveal-left{text-align:center}
+  .about-grid .reveal-left .btn-secondary{margin:0 auto}
+  .body-text{max-width:100%}
+  .exp-item{text-align:center}
+  .contact-info{align-items:center}
+  .c-item{justify-content:center;width:100%}
+  .socials{justify-content:center;width:100%}
+  .contact-form{align-items:center}
+  .f-input,.f-textarea{text-align:center}
+}
+
+/* ── SMALL MOBILE 480 ── */
+@media(max-width:480px){
+  main{padding:76px 16px 48px}
+  section{padding:48px 0}
+  .about-cards{grid-template-columns:1fr 1fr;gap:10px}
+  .a-card{padding:14px}
+  .a-card i{font-size:22px;margin-bottom:6px}
+  .a-card h4{font-size:12.5px}
+  .a-card p{font-size:11px}
+  .skills-grid-wrap{grid-template-columns:1fr 1fr;grid-template-areas:"fs des" "tools tools";gap:10px}
+  .sk-fullstack{grid-area:fs}
+  .sk-design{grid-area:des}
+  .sk-tools{grid-area:tools}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .port-grid{grid-template-columns:1fr}
+  .port-filters{gap:8px}
+  .filter-btn{padding:7px 14px;font-size:12px}
+  .testi-slide{padding:28px 20px}
+  .btn-primary,.btn-secondary{padding:12px 22px;font-size:13px}
+  .avatar-wrap{width:170px;height:170px}
+  h1{font-size:clamp(30px,8vw,48px)}
+}
+/* ── FLOATING CONTACT BUTTON ── */
+.mb-contact-wrapper{
+  position:fixed;
+  bottom:28px;
+  right:28px;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+  font-family:'Poppins','Cairo',sans-serif;
+}
+.mb-contact-bubble{
+  background:rgba(20,20,25,.85);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(235,87,75,.35);
+  border-radius:12px 12px 2px 12px;
+  padding:12px 16px;
+  font-size:13px;
+  color:#f2f2f2;
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+  white-space:nowrap;
+  opacity:0;
+  transform:translateY(8px) scale(.95);
+  transform-origin:bottom right;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+  position:relative;
+}
+.mb-contact-bubble::after{
+  content:'';
+  position:absolute;
+  bottom:-8px;
+  right:14px;
+  border-right:8px solid rgba(20,20,25,.85);
+  border-bottom:8px solid transparent;
+}
+.mb-contact-bubble strong{
+  display:block;
+  font-size:14px;
+  color:#EB574B;
+  margin-bottom:3px;
+  font-weight:700;
+}
+.mb-contact-wrapper:hover .mb-contact-bubble{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+
+.mb-contact-btn{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#EB574B 0%,#054886 100%);
+  box-shadow:0 4px 20px rgba(235,87,75,.45),0 0 0 3px rgba(235,87,75,.15);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease;
+  animation:mb-float 3s ease-in-out infinite;
+}
+.mb-contact-btn:hover{
+  transform:scale(1.1) rotate(-4deg);
+  box-shadow:0 8px 30px rgba(235,87,75,.6),0 0 0 5px rgba(5,72,134,.25);
+  animation:none;
+}
+
+.mb-contact-btn::before,
+.mb-contact-btn::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#EB574B;
+  animation:mb-pulse 2.5s ease-out infinite;
+  opacity:0;
+  z-index:0;
+}
+.mb-contact-btn::after{animation-delay:1.2s;}
+
+.mb-logo{
+  position:relative;
+  z-index:2;
+  width:30px;
+  height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .3s ease, transform .3s ease;
+}
+.mb-logo svg{width:100%;height:100%;}
+.mb-contact-btn:hover .mb-logo{
+  opacity:0;
+  transform:scale(.6) rotate(10deg);
+}
+
+.mb-contact-text{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.92);
+  text-align:center;
+  line-height:1.1;
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .3s ease, transform .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+.mb-contact-btn:hover .mb-contact-text{
+  opacity:1;
+  transform:scale(1);
+}
+
+.mb-status{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  color:#4caf50;
+  margin-top:4px;
+}
+.mb-status-dot{
+  width:7px;
+  height:7px;
+  background:#4caf50;
+  border-radius:50%;
+  animation:mb-blink 1.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+
+@keyframes mb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mb-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+@keyframes mb-blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* keep the floating contact button clear of mobile content */
+@media(max-width:480px){
+  .mb-contact-wrapper{bottom:18px;right:18px}
+  .mb-contact-btn{width:56px;height:56px}
+}
+</style>
 </head>
 <body>
-  <div class="card-wrap">
-    <div class="hero">
-      <div class="avatar">
-        <img src="https://i.ibb.co/qKmGyZx/my-mages.png" alt="Mouad Bouzid">
-      </div>
-      <div class="hero-name">Mouad Bouzid</div>
-      <div class="badges">
-        <span class="badge">UI/UX Designer</span>
-        <span class="badge">Web Designer</span>
-        <span class="badge">Illustrator</span>
-        <span class="badge avail">✓ Disponible</span>
-      </div>
-    </div>
-    <div class="body">
-      <div class="accent-line"></div>
-      <div class="contact-row">
-        <a class="cbtn wa" href="https://wa.me/212690281708"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
-        <a class="cbtn" href="tel:+212690281708"><i class="ti ti-phone"></i> Appeler</a>
-        <a class="cbtn port" href="https://mouadbouzid.com" target="_blank"><i class="ti ti-world"></i> Portfolio</a>
-      </div>
-      <div class="sec-label">Services</div>
-      <div class="services-grid">
-        <div class="svc">
-          <div class="svc-icon"><i class="ti ti-layout-dashboard"></i></div>
-          <div class="svc-name">UI/UX Design</div>
-          <div class="svc-desc">Apps & interfaces intuitives</div>
-        </div>
-        <div class="svc">
-          <div class="svc-icon"><i class="ti ti-device-desktop"></i></div>
-          <div class="svc-name">Web Design</div>
-          <div class="svc-desc">Sites mobile-first & modernes</div>
-        </div>
-        <div class="svc">
-          <div class="svc-icon"><i class="ti ti-vector"></i></div>
-          <div class="svc-name">Logo & Branding</div>
-          <div class="svc-desc">Identité visuelle complète</div>
-        </div>
-        <div class="svc">
-          <div class="svc-icon"><i class="ti ti-box"></i></div>
-          <div class="svc-name">3D & Illustration</div>
-          <div class="svc-desc">Modélisation & illustration</div>
-        </div>
-      </div>
-      <hr class="divider">
-      <div class="sec-label">Réseaux & contact</div>
-      <div class="social-row">
-        <a class="social-btn" href="https://www.behance.net/mouaddbozid" target="_blank"><i class="ti ti-brand-behance"></i></a>
-        <a class="social-btn" href="https://www.linkedin.com/in/mouadbouzid/" target="_blank"><i class="ti ti-brand-linkedin"></i></a>
-        <a class="social-btn" href="https://www.instagram.com/moad_bouzid/" target="_blank"><i class="ti ti-brand-instagram"></i></a>
-        <a class="social-btn" href="https://www.facebook.com/profile.php?id=100044967182566" target="_blank"><i class="ti ti-brand-facebook"></i></a>
-        <a class="social-btn" href="mailto:mouadaitbouzid10@gmail.com"><i class="ti ti-mail"></i></a>
-      </div>
-      <hr class="divider">
-      <div class="footer-info">
-        <p>📍 Marrakech, Maroc</p>
-        <p><a href="mailto:mouadaitbouzid10@gmail.com">mouadaitbouzid10@gmail.com</a></p>
-      </div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div id="loader"><div class="loader-text">MB</div></div>
+
+<div class="site-wrap">
+
+<nav>
+  <div class="inner">
+    <a href="#" class="nav-logo">
+      <img src="https://mouadbouzid.com/wp-content/uploads/2026/06/logo1.png" alt="MB" onerror="this.outerHTML='<span style=\'font-size:22px;font-weight:800;color:#EB574B\'>MB</span>'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="theme-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#portfolio" class="mob-link">Portfolio</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid">
+      <div class="reveal-left" style="transition-delay:.1s">
+        <div class="hero-badge">✦ Available for freelance</div>
+        <h1>Hi, I'm <span class="accent">Mouad Bouzid</span></h1>
+        <p class="hero-sub">Multimedia Developer & UI/UX Designer</p>
+        <p class="hero-desc">3+ years crafting meaningful, modern, and user-first digital experiences — across web, branding, and multimedia.</p>
+        <div class="btn-row">
+          <a href="#portfolio" class="btn-primary"><i class="fas fa-eye"></i> View Portfolio</a>
+          <a href="#contact" class="btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-avatar reveal-right" style="transition-delay:.2s;display:flex;justify-content:center">
+        <div style="position:relative">
+          <div class="avatar-ring"></div>
+          <div class="avatar-wrap">
+            <img src="https://mouadbouzid.com/wp-content/uploads/2026/03/images.png" alt="Mouad Bouzid" onerror="this.style.display='none'">
+          </div>
+          <div class="avatar-badge">✦ Open to work</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <span class="label">About me</span>
+        <h2>Designing digital experiences that <span class="accent">resonate</span></h2>
+        <br>
+        <p class="body-text">I'm Mouad, a multimedia developer from Morocco with a deep passion for creating beautiful, usable, and accessible digital products. My work bridges the gap between design and development.</p>
+        <p class="body-text">I focus on creativity, usability, and modern design trends to deliver memorable experiences across web, branding, and multimedia.</p>
+        <a href="#contact" class="btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+      </div>
+      <div class="about-cards stagger reveal-right">
+        <div class="a-card"><i class="fas fa-pen-fancy"></i><h4>UI/UX Design</h4><p>User-first interfaces</p></div>
+        <div class="a-card"><i class="fas fa-code"></i><h4>Web Design</h4><p>Mobile-first & modern</p></div>
+        <div class="a-card"><i class="fas fa-paint-brush"></i><h4>Branding</h4><p>Visual identity</p></div>
+        <div class="a-card"><i class="fas fa-cube"></i><h4>Multimedia</h4><p>Illustration & 3D</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="label">Expertise</span>
+      <h2>Skills & <span class="accent">tools</span></h2>
+    </div>
+    <div class="skills-grid-wrap stagger">
+      <div class="skill-card sk-fullstack"><h4><i class="fas fa-code"></i>Full Stack</h4><ul><li>HTML5 / CSS3 / JavaScript</li><li>WordPress Builder</li><li>SQL</li><li>PHP</li></ul></div>
+      <div class="skill-card sk-design"><h4><i class="fas fa-pencil-ruler"></i>Design</h4><ul><li>UI/UX Design</li><li>Graphic Design</li><li>Branding</li><li>Motion Graphic</li><li>Video Montage</li><li>Illustrator</li></ul></div>
+      <div class="skill-card sk-tools"><h4><i class="fas fa-tools"></i>Tools</h4><ul><li>Figma · Adobe XD</li><li>Adobe Creative Suite</li><li>Canva · Aspire</li><li>Cinema 4D</li><li>VS Code</li></ul></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <span class="label">What I do</span>
+      <h2>My <span class="accent">services</span></h2>
+    </div>
+    <div class="services-grid stagger">
+      <div class="svc-card"><i class="fas fa-pencil-ruler"></i><h4>UI/UX Design</h4></div>
+      <div class="svc-card"><i class="fas fa-file-alt"></i><h4>Landing Page</h4></div>
+      <div class="svc-card"><i class="fas fa-palette"></i><h4>Graphic Design</h4></div>
+      <div class="svc-card"><i class="fas fa-tag"></i><h4>Branding</h4></div>
+      <div class="svc-card"><i class="fas fa-film"></i><h4>Motion Graphic / Video Montage</h4></div>
+      <div class="svc-card"><i class="fas fa-laptop-code"></i><h4>Web Design</h4></div>
+      <div class="svc-card"><i class="fas fa-id-card"></i><h4>Business Card & Logo</h4></div>
+      <div class="svc-card"><i class="fas fa-cube"></i><h4>3D Conception</h4></div>
+      <div class="svc-card"><i class="fas fa-search"></i><h4>SEO</h4></div>
+      <div class="svc-card"><i class="fas fa-mobile-alt"></i><h4>Web / Mobile Responsive</h4></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="sec-head reveal">
+      <span class="label">Work</span>
+      <h2>My <span class="accent">portfolio</span></h2>
+    </div>
+    <div class="port-filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web Design</button>
+      <button class="filter-btn" data-filter="uiux">UI/UX</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+      <button class="filter-btn" data-filter="graphic">Motion</button>
+    </div>
+    <div class="port-grid stagger" id="portGrid"></div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience">
+    <div class="sec-head reveal">
+      <span class="label">Journey</span>
+      <h2>Experience & <span class="accent">education</span></h2>
+    </div>
+    <div class="exp-edu-grid">
+      <div class="exp-edu-col reveal-left">
+        <h3 class="exp-edu-title"><i class="fas fa-briefcase"></i> Experience</h3>
+        <div class="exp-list stagger">
+          <div class="exp-item"><span class="exp-date">2022 – Present</span><h4>Freelance UI/UX Designer & Web Designer</h4><p>Self-Employed</p></div>
+          <div class="exp-item"><span class="exp-date">2024 – Present</span><h4>Multimedia & Graphic Design Assistant</h4><p>HKids Society</p></div>
+          <div class="exp-item"><span class="exp-date">2023 – 2024</span><h4>Graphic Designer & UI/UX Designer</h4><p>Amanus Web Agency</p></div>
+        </div>
+      </div>
+      <div class="exp-edu-col reveal-right">
+        <h3 class="exp-edu-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+        <div class="exp-list stagger">
+          <div class="exp-item"><span class="exp-date">2022 – 2024</span><h4>Diploma in Multimedia Development</h4><p>Groupe des Instituts Excel · Marrakech, Morocco</p></div>
+          <div class="exp-item"><span class="exp-date">2021</span><h4>Baccalaureate — Physics</h4><p>Lycée El Mokhtar Soussi · Ourika, Marrakech, Morocco</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="sec-head reveal">
+      <span class="label">Kind words</span>
+      <h2>What clients <span class="accent">say</span></h2>
+    </div>
+    <div class="testi-wrap reveal">
+      <div class="testi-slider" id="testiSlider">
+        <div class="testi-slide"><div class="quote-icon"><i class="fas fa-quote-left"></i></div><p>"Mouad redesigned our entire brand identity — stunning work, very professional."</p><div class="author">— Client, Morocco</div></div>
+        <div class="testi-slide"><div class="quote-icon"><i class="fas fa-quote-left"></i></div><p>"The UI/UX for our app was intuitive and beautiful. Highly recommend!"</p><div class="author">— Startup Founder</div></div>
+        <div class="testi-slide"><div class="quote-icon"><i class="fas fa-quote-left"></i></div><p>"Exceptional web design skills. Our conversion rate increased significantly."</p><div class="author">— E-commerce Owner</div></div>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head reveal">
+      <span class="label">Connect</span>
+      <h2>Let's work <span class="accent">together</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info stagger">
+        <a class="c-item" href="mailto:mouadaitbouzid10@gmail.com"><i class="fas fa-envelope"></i> mouadaitbouzid10@gmail.com</a>
+        <a class="c-item" href="tel:+212690281708"><i class="fas fa-phone"></i> +212 6 9028 1708</a>
+        <div class="c-item"><i class="fas fa-map-pin"></i> Marrakech, Morocco</div>
+        <div class="socials">
+          <a class="soc-btn" href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a class="soc-btn" href="#" title="Behance"><i class="fab fa-behance"></i></a>
+          <a class="soc-btn" href="https://mouadbouzid.com" title="Website" target="_blank"><i class="fas fa-globe"></i></a>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <input type="text" class="f-input" placeholder="Your name">
+        <input type="email" class="f-input" placeholder="Your email">
+        <textarea rows="5" class="f-textarea" placeholder="Your message"></textarea>
+        <button class="btn-primary" style="width:fit-content" onclick="alert('Thanks! I\'ll get back soon.')"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <div>© 2025 Mouad Bouzid · Marrakech, Morocco</div>
+    <div style="display:flex;gap:24px"><a href="#hero">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+    <div style="color:#475569">Made with ❤️ in Morocco</div>
+  </div>
+</footer>
+
+</div>
+
+<!-- Floating Contact Button -->
+<div class="mb-contact-wrapper">
+  <div class="mb-contact-bubble">
+    <strong>Mouad Bouzid</strong>
+    Have a project in mind? Let's talk 👋
+    <div class="mb-status">
+      <span class="mb-status-dot"></span>
+      Available for work
+    </div>
+  </div>
+
+  <a class="mb-contact-btn" href="https://wa.me/212690281708" target="_blank" rel="noopener" aria-label="Contact Mouad Bouzid on WhatsApp">
+    <span class="mb-logo">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/>
+        <text x="20" y="26" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="#fff">MB</text>
+      </svg>
+    </span>
+    <span class="mb-contact-text">Contact<br>Us</span>
+  </a>
+</div>
+
+<script>
+/* HAMBURGER */
+var ham=document.getElementById('hamburger');
+var mobNav=document.getElementById('mobileNav');
+ham.addEventListener('click',function(){
+  ham.classList.toggle('open');
+  mobNav.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(function(a){
+  a.addEventListener('click',function(){
+    ham.classList.remove('open');
+    mobNav.classList.remove('open');
+  });
+});
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  const l=document.getElementById('loader');
+  setTimeout(()=>{l.style.opacity='0';setTimeout(()=>l.remove(),700)},600);
+});
+
+/* CANVAS PARTICLES */
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',()=>{resize();init()});
+  function init(){
+    pts=[];
+    const n=Math.floor(W*H/12000);
+    for(let i=0;i<n;i++){
+      const r=Math.random();
+      pts.push({
+        x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,
+        r:Math.random()*2+.5,
+        col:r<.5?'rgba(235,87,75,':'rgba(5,72,134,'
+      });
+    }
+  }
+  init();
+  let mx=-999,my=-999;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mx,dy=p.y-my,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){const f=(120-dist)/120*.008;p.vx+=dx*f;p.vy+=dy*f}
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.col+'.7)';
+      ctx.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j];
+        const dx2=p.x-q.x,dy2=p.y-q.y;
+        const d=Math.sqrt(dx2*dx2+dy2*dy2);
+        if(d<130){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle='rgba(235,87,75,'+((.25*(1-d/130)))+')';
+          ctx.lineWidth=.6;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* PORTFOLIO */
+const projects=[
+  {title:'2D Motion Graphics – Animated CV & Portfolio',desc:'Animated CV & portfolio reel',tech:'After Effects, Motion Graphics',cat:'graphic',e:'🎬',img:'https://mir-s3-cdn-cf.behance.net/projects/404/726012247061175.Y3JvcCw5NjQsNzU0LDI4LDIz.jpg',behance:'https://www.behance.net/gallery/247061175/2D-Motion-Graphics-Animated-CV-Portfolio'},
+  {title:'TIZI – Association Management App & Brand Identity',desc:'Mobile app UI & brand identity',tech:'Figma, Branding',cat:'uiux',e:'📱',img:'https://mir-s3-cdn-cf.behance.net/projects/404/fa3bb1247059857.Y3JvcCwxMzgzLDEwODIsMzA4LDA.png',behance:'https://www.behance.net/gallery/247059857/TIZI-Association-Management-Mobile-App-Brand-Identity'},
+  {title:'PIC – Animated Logo Intro',desc:'Animated logo intro',tech:'After Effects',cat:'graphic',e:'✨',img:'https://mir-s3-cdn-cf.behance.net/projects/404/0c44c3247056761.Y3JvcCwxMTY1LDkxMSwwLDA.png',behance:'https://www.behance.net/gallery/247056761/PIC-Animated-Logo-Intro'},
+  {title:'SRT – Brand & Logo Design',desc:'Brand identity & logo design',tech:'Illustrator, Branding',cat:'branding',e:'🏷️',img:'https://mir-s3-cdn-cf.behance.net/projects/404/bf5946247056311.Y3JvcCwyNTU2LDIwMDAsMjIxLDA.png',behance:'https://www.behance.net/gallery/247056311/SRT-Brand-Logo-Design'},
+  {title:'Modern UI Design Portfolio – Figma Showcase',desc:'UI design portfolio showcase',tech:'Figma, UI Design',cat:'uiux',e:'🖥️',img:'https://mir-s3-cdn-cf.behance.net/projects/404/749f52247054969.Y3JvcCwxMTUwLDkwMCwzODQsMA.jpg',behance:'https://www.behance.net/gallery/247054969/Modern-UI-Design-Portfolio-Figma-Showcase'},
+  {title:'Symbole de Joie',desc:'Brand identity',tech:'Illustrator, Branding',cat:'branding',e:'🎨',img:'https://mir-s3-cdn-cf.behance.net/projects/404/cb3ead247054789.Y3JvcCwzODM1LDMwMDAsODUsMA.png',behance:'https://www.behance.net/gallery/247054789/Symbole-de-Joie'},
+  {title:'Atlas Clips',desc:'Video clips & motion design',tech:'Premiere Pro, Motion',cat:'graphic',e:'🎥',img:'https://mir-s3-cdn-cf.behance.net/projects/404/da5904247054681.Y3JvcCwyMjg4LDE3OTAsMjE1LDA.png',behance:'https://www.behance.net/gallery/247054681/Atlas-clips'},
+  {title:'Allo Abdo – Delivery Website & Brand Identity',desc:'Delivery website & brand identity',tech:'WordPress, Branding',cat:'web',e:'🚚',img:'https://mir-s3-cdn-cf.behance.net/projects/404/9346ae242132187.Y3JvcCwyMTc4LDE3MDQsMTg4LDA.png',behance:'https://www.behance.net/gallery/242132187/Allo-Abdo-Delivery-Website-Brand-Identity'},
+  {title:'Logo #MaisonBerberAitLhssen',desc:'Logo design',tech:'Illustrator',cat:'branding',e:'🏔️',img:'https://mir-s3-cdn-cf.behance.net/projects/404/c704d7230089993.Y3JvcCwzOTk5LDMxMjgsMCw0MzU.png',behance:'https://www.behance.net/gallery/230089993/Logo-maisonberberaitlhssen'},
+  {title:'El Gorche Gallery – Brand Identity & Web Design',desc:'Brand identity & web design',tech:'WordPress, Branding',cat:'web',e:'🖼️',img:'https://mir-s3-cdn-cf.behance.net/projects/404/468abf221526247.Y3JvcCwyNTU2LDIwMDAsMjIxLDA.png',behance:'https://www.behance.net/gallery/221526247/El-Gorche-Gallery-Brand-Identity-Web-Design'},
+];
+const grid=document.getElementById('portGrid');
+function renderPorts(f){
+  f=f||'all';
+  const items=projects.filter(p=>f==='all'||p.cat===f);
+  grid.innerHTML=items.map(p=>
+    '<div class="port-card" style="background-image:url(\''+p.img+'\')">'+
+    '<h4>'+p.title+'</h4>'+
+    '<div class="desc">'+p.desc+'</div>'+
+    '<div class="tech">'+p.tech+'</div>'+
+    '<div class="port-links"><a href="'+p.behance+'" target="_blank" rel="noopener">Behance</a><a href="#" class="sec">Case Study</a></div>'+
+    '</div>'
+  ).join('');
+  grid.classList.add('stagger');
+  setTimeout(()=>grid.classList.add('visible'),50);
+}
+renderPorts('all');
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+    this.classList.add('active');
+    grid.classList.remove('visible');
+    var f=this.getAttribute('data-filter');
+    setTimeout(function(){renderPorts(f)},150);
+  });
+});
+
+/* TESTIMONIALS */
+var cur=0,total=3;
+var slider=document.getElementById('testiSlider');
+var dotsEl=document.getElementById('testiDots');
+for(var i=0;i<total;i++){
+  var d=document.createElement('span');
+  d.className='dot'+(i===0?' active':'');
+  d.setAttribute('data-i',i);
+  d.addEventListener('click',function(){goSlide(parseInt(this.getAttribute('data-i')))});
+  dotsEl.appendChild(d);
+}
+function goSlide(i){
+  cur=i;
+  slider.style.transform='translateX(-'+(i*100)+'%)';
+  document.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('active',j===i)});
+}
+setInterval(function(){goSlide((cur+1)%total)},5000);
+
+/* SCROLL REVEAL */
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(function(el){observer.observe(el)});
+
+/* HERO REVEAL */
+setTimeout(function(){
+  document.querySelectorAll('.reveal-left,.reveal-right').forEach(function(el){el.classList.add('visible')});
+},800);
+</script>
 </body>
 </html>
